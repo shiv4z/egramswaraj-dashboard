@@ -1,0 +1,71 @@
+<div class="grid">
+  <!-- Gram Panchayat Map -->
+  <article class="card card--map">
+    <h3 class="card__title c-blue"><app-icon name="map" [size]="16" /> Gram Panchayat Map</h3>
+    <div class="map" role="img" [attr.aria-label]="'Map of ' + stateName()">
+      <svg viewBox="0 0 200 150">
+        <polygon points="8,72 38,48 62,54 86,32 112,38 142,22 172,34 192,56 176,76 188,98 152,108 122,124 96,112 70,118 44,106 18,96" fill="#0f4fa8" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" />
+      </svg>
+      <span class="map__label">{{ stateName() }}</span>
+    </div>
+  </article>
+
+  <!-- Sarpanch -->
+  <article class="card card--sarpanch">
+    <h3 class="card__title c-magenta"><app-icon name="user" [size]="16" /> Sarpanch Details</h3>
+    <div class="stat">
+      <span class="stat__num">{{ data().sarpanches | indianNumber }}</span>
+      <span class="stat__side">
+        <span class="pill pill--green">{{ data().sarpanchActivePct }}% Active</span>
+        <span class="stat__caption">Total Registered Sarpanches</span>
+      </span>
+    </div>
+    <a href="#" class="link" (click)="$event.preventDefault()">View Gram Panchayat-wise details <app-icon name="arrow-right" [size]="13" /></a>
+  </article>
+
+  <!-- Panchayat Bhawan -->
+  <article class="card card--bhawan">
+    <h3 class="card__title c-green"><app-icon name="home" [size]="16" /> Panchayat Bhawan</h3>
+    <div class="stat">
+      <span class="stat__num">{{ data().bhawansTotal }}</span>
+      <span class="stat__side">
+        <span class="pill pill--blue"><app-icon name="check" [size]="11" [stroke]="3" /> {{ data().bhawansUploaded }}/{{ data().bhawansTotal }} Uploaded</span>
+        <span class="stat__caption">Total Panchayat Bhawans</span>
+      </span>
+    </div>
+    <a href="#" class="link" (click)="$event.preventDefault()">View Gram Panchayat-wise Photos <app-icon name="arrow-right" [size]="13" /></a>
+  </article>
+
+  <!-- Elected Representative -->
+  <article class="card card--er">
+    <h3 class="card__title c-blue2">
+      <span class="t"><app-icon name="users" [size]="16" /> Elected Representative</span>
+      <a href="#" class="link link--sm" (click)="$event.preventDefault()">View All <app-icon name="arrow-right" [size]="11" /></a>
+    </h3>
+    <div class="er">
+      <div class="er__chart">
+        <app-donut-chart [segments]="data().erSegments" [centerValue]="data().erTotalLabel" centerLabel="Total ER" ariaLabel="Elected representatives by gender" />
+      </div>
+      <ul class="er__legend">
+        @for (s of data().erSegments; track s.label) {
+          <li><span class="dot" [style.background]="s.color"></span>{{ s.label }}<b>{{ s.display }}</b></li>
+        }
+        <li class="er__total">Total <b>{{ data().erTotalLabel }}</b></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Other facilities -->
+  <article class="card card--facilities">
+    <h3 class="card__title c-teal"><app-icon name="layers" [size]="16" /> Other Facilities &amp; Data</h3>
+    <div class="bars">
+      @for (f of data().facilities; track f.label) {
+        <div class="bar">
+          <span class="bar__value" [style.color]="f.color">{{ f.display }}</span>
+          <span class="bar__track"><span class="bar__fill" [style.height.%]="f.fillPct" [style.background]="f.color"></span></span>
+          <span class="bar__label">{{ f.label }}</span>
+        </div>
+      }
+    </div>
+  </article>
+</div>

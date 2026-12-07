@@ -1,0 +1,34 @@
+<app-dashboard-shell>
+  <app-panchayat-filters sidebar (apply)="onApply($event)" />
+
+  <header class="title-bar glass-panel">
+    <h2>{{ heading().level }} Dashboard - <span class="chip">{{ heading().name }}</span></h2>
+    <p class="meta">
+      <span>Last Updated: <b>{{ lastUpdated }}</b></span>
+      <span class="sep" aria-hidden="true">|</span>
+      <span>Financial Year: <b>{{ financialYear() }}</b></span>
+    </p>
+  </header>
+
+  <app-collapsible-section title="Panchayat Profile Details" icon="pie-chart" [expanded]="true">
+    <app-profile-details [data]="data().profile" [stateName]="stateName()" />
+  </app-collapsible-section>
+
+  <app-collapsible-section title="Fund Receipts Details" icon="rupee">
+    <span badges class="badges">
+      <span class="badge badge--red"><b>{{ data().funds.headlineReceipt }}</b> Lakhs</span>
+      <span class="slash" aria-hidden="true">/</span>
+      <span>Total Expenditure (Online Scheme)</span>
+      <span class="badge badge--blue"><b>{{ data().funds.headlineExpenditure }}</b> Cr.</span>
+    </span>
+    <app-fund-receipts [data]="data().funds" />
+  </app-collapsible-section>
+
+  <app-collapsible-section title="Activity Overview / Asset Wise Activity Status" icon="pie-chart">
+    <app-activity-overview [data]="data().activity" />
+  </app-collapsible-section>
+
+  <app-collapsible-section title="Sanction / Physical Progress Details / Panchayat Infrastructure" icon="bar-chart">
+    <app-sanction-progress [data]="data().sanction" />
+  </app-collapsible-section>
+</app-dashboard-shell>

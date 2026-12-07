@@ -1,0 +1,25 @@
+<app-dashboard-switcher active="beneficiary" />
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="filters">
+  <div>
+    <label class="field-label" for="b-year"><app-icon name="calendar" [size]="14" /> Year</label>
+    <select id="b-year" class="field-control" formControlName="year">
+      @for (y of years; track y.value) { <option [value]="y.value">{{ y.label }}</option> }
+    </select>
+  </div>
+  <div>
+    <label class="field-label" for="b-min"><app-icon name="calendar" [size]="14" /> Ministry / Department</label>
+    <select id="b-min" class="field-control" formControlName="ministry" (change)="onMinistryChange()">
+      @for (m of ministries; track m.value) { <option [value]="m.value">{{ m.label }}</option> }
+    </select>
+  </div>
+  <div>
+    <label class="field-label" for="b-scheme"><app-icon name="calendar" [size]="14" /> Scheme</label>
+    <select id="b-scheme" class="field-control" formControlName="scheme">
+      @for (s of schemes(); track s.value) { <option [value]="s.value">{{ s.label }}</option> }
+    </select>
+  </div>
+
+  <hr />
+  <button type="submit" class="btn-teal"><app-icon name="search" [size]="16" /> Get Data</button>
+</form>

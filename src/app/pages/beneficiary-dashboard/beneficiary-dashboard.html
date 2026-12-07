@@ -1,0 +1,51 @@
+<app-dashboard-shell>
+  <app-beneficiary-filters sidebar />
+
+  <div class="split">
+    <section class="map-card" aria-labelledby="map-title">
+      <h2 id="map-title">Assets created by State / UT</h2>
+      <p class="map-card__sub">State-wise distribution of total assets</p>
+      <app-india-map [tiles]="tiles" [buckets]="buckets" [selected]="selectedCode()" (select)="toggle($event)" />
+    </section>
+
+    <section class="summary" aria-live="polite">
+      <header>
+        <h2>{{ summary().title }}</h2>
+        <span>{{ summary().sub }}</span>
+        @if (selectedCode()) {
+          <button type="button" class="reset" (click)="reset()"><app-icon name="arrow-right" [size]="11" /> All India</button>
+        }
+      </header>
+
+      <div class="kpis">
+        <article class="kpi kpi--green">
+          <span class="kpi__label">Total assets created <app-icon name="archive" [size]="16" /></span>
+          <strong>{{ summary().assets | indianNumber }}</strong>
+          <span class="kpi__foot">Number of assets</span>
+        </article>
+        <article class="kpi kpi--amber">
+          <span class="kpi__label">Total expenditure (₹ lakh) <app-icon name="banknote" [size]="16" /></span>
+          <strong>{{ summary().expenditure | indianNumber }}</strong>
+          <span class="kpi__foot">Amount in lakhs</span>
+        </article>
+        <article class="kpi kpi--purple">
+          <span class="kpi__label">Total Gram Panchayats <app-icon name="landmark" [size]="16" /></span>
+          <strong>{{ summary().gps | indianNumber }}</strong>
+          <span class="kpi__foot">Geographic total</span>
+        </article>
+        <article class="kpi kpi--blue">
+          <span class="kpi__label">Total ERs (Elected Representatives) <app-icon name="users" [size]="16" /></span>
+          <strong>{{ summary().ers | indianNumber }}</strong>
+          <span class="kpi__foot">Geographic total</span>
+        </article>
+      </div>
+
+      <app-scheme-table [schemes]="schemes" [scale]="scale()" />
+
+      <p class="note">
+        Beneficiary counts are scheme-specific. GP and ER totals reflect geography, not the funding filter.
+        CFC beneficiary data is not modelled in this prototype.
+      </p>
+    </section>
+  </div>
+</app-dashboard-shell>

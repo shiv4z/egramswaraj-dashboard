@@ -1,0 +1,70 @@
+<app-dashboard-switcher active="panchayat" />
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="filters">
+  <div class="field">
+    <label class="field-label" for="f-year"><app-icon name="calendar" [size]="14" /> Year</label>
+    <select id="f-year" class="field-control" formControlName="year">
+      @for (y of years; track y.value) { <option [value]="y.value">{{ y.label }}</option> }
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="f-state"><app-icon name="map" [size]="14" /> State</label>
+    <select id="f-state" class="field-control" formControlName="state" (change)="onStateChange()">
+      @for (s of states; track s.value) { <option [value]="s.value">{{ s.label }}</option> }
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="f-district"><app-icon name="home" [size]="14" /> District Panchayat</label>
+    <select id="f-district" class="field-control" formControlName="district" (change)="onDistrictChange()">
+      <option value="">-----------------</option>
+      @for (d of districts(); track d.value) { <option [value]="d.value">{{ d.label }}</option> }
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="f-block"><app-icon name="home" [size]="14" /> Block Panchayat</label>
+    <select id="f-block" class="field-control" formControlName="block" (change)="onBlockChange()">
+      <option value="">-----------------</option>
+      @for (b of blocks(); track b.value) { <option [value]="b.value">{{ b.label }}</option> }
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="field-label" for="f-gp"><app-icon name="home" [size]="14" /> Gram Panchayat</label>
+    <select id="f-gp" class="field-control" formControlName="gramPanchayat">
+      <option value="">-------------</option>
+      @for (g of gramPanchayats(); track g.value) { <option [value]="g.value">{{ g.label }}</option> }
+    </select>
+  </div>
+
+  <hr />
+
+  <div class="field">
+    <label class="field-label" for="f-body"><app-icon name="search" [size]="14" /> Body Name</label>
+    <div class="search">
+      <input id="f-body" class="field-control" type="search" formControlName="bodyName" placeholder="Search by Body Name" />
+      <app-icon name="search" [size]="16" />
+    </div>
+  </div>
+
+  <hr />
+
+  <fieldset class="scheme">
+    <legend class="field-label">Scheme Filter</legend>
+    <div class="scheme__row">
+      <label class="check">
+        <input type="checkbox" [checked]="form.controls.scheme.value === 'CFC'" (change)="setScheme('CFC')" />
+        <span class="box" aria-hidden="true"><app-icon name="check" [size]="12" [stroke]="3" /></span> CFC
+      </label>
+      <label class="check">
+        <input type="checkbox" [checked]="form.controls.scheme.value === 'ALL'" (change)="setScheme('ALL')" />
+        <span class="box" aria-hidden="true"><app-icon name="check" [size]="12" [stroke]="3" /></span> CFC / All Schemes
+      </label>
+    </div>
+    <small>Central Finance Commission</small>
+  </fieldset>
+
+  <button type="submit" class="btn-teal"><app-icon name="search" [size]="16" /> Get Data</button>
+</form>

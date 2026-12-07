@@ -1,0 +1,42 @@
+<main class="login">
+  <div class="brand">
+    <app-emblem [height]="52" />
+    <span class="brand__rule" aria-hidden="true"></span>
+    <span class="brand__text">
+      <span class="brand__hi">पंचायती राज मंत्रालय</span>
+      <span class="brand__en">MINISTRY OF PANCHAYATI RAJ</span>
+    </span>
+  </div>
+
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h1>Login to Your Account</h1>
+    <p class="card__sub">Enter your credentials to access the application</p>
+
+    <label class="label" for="username">Email / Username</label>
+    <div class="input">
+      <app-icon name="user" [size]="18" />
+      <input id="username" type="text" formControlName="username" placeholder="Enter Username"
+             autocomplete="username" />
+    </div>
+
+    <label class="label" for="password">Password</label>
+    <div class="input">
+      <app-icon name="password" [size]="18" />
+      <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+             placeholder="Enter Password" autocomplete="current-password" />
+      <button type="button" class="eye" (click)="showPassword.set(!showPassword())"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'" [attr.aria-pressed]="showPassword()">
+        <app-icon [name]="showPassword() ? 'eye' : 'eye-off'" [size]="20" />
+      </button>
+    </div>
+
+    @if (error(); as msg) { <p class="error" role="alert">{{ msg }}</p> }
+
+    <button type="submit" class="btn btn--primary" [disabled]="form.invalid">
+      <app-icon name="arrow-right" [size]="18" /> Login
+    </button>
+    <button type="button" class="btn btn--ghost" (click)="clear()">
+      <app-icon name="refresh" [size]="16" /> Clear
+    </button>
+  </form>
+</main>

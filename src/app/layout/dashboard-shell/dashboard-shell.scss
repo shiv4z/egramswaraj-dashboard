@@ -1,0 +1,15 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+
+.body {
+  flex: 1; width: 100%; max-width: 1790px; margin: 0 auto;
+  padding: 36px clamp(16px, 5vw, 100px) 36px;
+  display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start;
+
+  &__sidebar { padding: 16px 12px; position: sticky; top: 12px; overflow: hidden; }
+  &__content { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+}
+
+@media (max-width: 1000px) {
+  .body { grid-template-columns: 1fr; }
+  .body__sidebar { position: static; }
+}

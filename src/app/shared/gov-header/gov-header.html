@@ -1,0 +1,49 @@
+<header>
+  <div class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__brand">
+        <app-emblem [height]="30" />
+        <span>GOVERNMENT OF INDIA | MINISTRY OF PANCHAYATI RAJ</span>
+      </div>
+      <div class="topbar__tools">
+        <span class="tool"><app-icon name="languages" [size]="12" /> English</span>
+        <button type="button" class="tool tool--btn" aria-label="Notifications"><app-icon name="bell" [size]="12" /></button>
+        <button type="button" class="tool tool--btn" aria-label="Accessibility options"><app-icon name="accessibility" [size]="12" /></button>
+        <span class="clock" aria-label="Current time"><app-icon name="clock" [size]="12" /> {{ time() }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="portal">
+    <div class="portal__inner">
+      <div class="portal__left">
+        <div class="logo" role="img" aria-label="eGramSwaraj logo (placeholder)">
+          <div class="logo__core"><app-icon name="home" [size]="26" [stroke]="1.8" /></div>
+        </div>
+        <div class="wordmark">
+          <span class="wordmark__hi">ई-ग्रामस्वराज</span>
+          <span class="wordmark__en"><em>e</em>GramSwaraj</span>
+          <span class="wordmark__tag">Simplified Work Based Accounting Application for Panchayati Raj</span>
+        </div>
+        <span class="divider" aria-hidden="true"></span>
+        <div class="title">
+          <h1>Unified Panchayat Dashboard</h1>
+          <p>Integrated view of Panchayats, elected representatives, assets, expenditure and beneficiaries</p>
+        </div>
+      </div>
+
+      <div class="portal__right">
+        <div class="pm-card">
+          <span class="pm-card__avatar" aria-hidden="true"><app-icon name="user" [size]="26" /></span>
+          <span class="pm-card__text">
+            <strong>Shri Narendra Modi</strong>
+            <em>Hon'ble Prime Minister</em>
+          </span>
+        </div>
+        <button type="button" class="logout" (click)="logout()">
+          <app-icon name="log-out" [size]="14" /> Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

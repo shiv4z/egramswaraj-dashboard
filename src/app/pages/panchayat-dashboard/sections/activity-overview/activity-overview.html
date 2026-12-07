@@ -1,0 +1,53 @@
+<div class="layout">
+  <!-- Activity overview -->
+  <article class="card card--wide">
+    <header>
+      <h3><span class="ico ico--blue"><app-icon name="clipboard" [size]="15" /></span> Activity Overview</h3>
+      <a href="#" (click)="$event.preventDefault()">View All <app-icon name="arrow-right" [size]="10" /></a>
+    </header>
+    <div class="tiles">
+      @for (t of data().tiles; track t.label; let first = $first) {
+        <div class="tile" [style.background]="t.bg">
+          <span class="tile__icon" [style.color]="t.color"><app-icon [name]="t.icon" [size]="14" /></span>
+          <span class="tile__label" [class.tile__label--muted]="first">{{ t.label }}</span>
+          <strong class="tile__value" [style.color]="first ? '#1e293b' : t.color">{{ t.value }}</strong>
+          @if (t.trend) {
+            <span class="tile__trend"><b><app-icon name="arrow-up" [size]="9" [stroke]="3" />{{ t.trend }}</b> vs. last year</span>
+          } @else {
+            <span class="tile__share">{{ t.share }}</span>
+          }
+        </div>
+      }
+    </div>
+  </article>
+
+  <!-- Total activity approved -->
+  <article class="card card--approved">
+    <h3><span class="ico ico--blue"><app-icon name="file" [size]="14" /></span> Total Activity Approved</h3>
+    <p class="big">{{ data().totalApproved }}</p>
+    <div class="breakdown">
+      <h4><app-icon name="info" [size]="15" /> Approved Activities</h4>
+      <ul>
+        @for (b of data().approvedBreakdown; track b.label) {
+          <li><span class="dot" [style.background]="b.color"></span><span>{{ b.label }}</span><b [style.color]="b.color">{{ b.value }}</b></li>
+        }
+      </ul>
+    </div>
+  </article>
+
+  <!-- Asset wise status -->
+  <article class="card card--assets">
+    <h3><span class="ico ico--blue"><app-icon name="pie-chart" [size]="14" /></span> Asset Wise Activity Status</h3>
+    <div class="total"><span>Total Assets</span><strong>{{ data().totalAssets }}</strong></div>
+    <div class="segbar" role="img" aria-label="Asset status split">
+      @for (s of segments(); track s.label) { <span [style.flex-basis.%]="s.pct" [style.background]="s.color"></span> }
+    </div>
+    <div class="split">
+      @for (s of data().assetSplit; track s.label) {
+        <div class="split__item" [style.background]="s.bg">
+          <span>{{ s.label }}</span><b [style.color]="s.color">{{ s.value }}</b>
+        </div>
+      }
+    </div>
+  </article>
+</div>

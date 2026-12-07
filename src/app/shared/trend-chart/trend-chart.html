@@ -1,0 +1,36 @@
+<ul class="legend">
+  @for (s of series(); track s.name) {
+    <li>
+      <span class="swatch" [class.swatch--dashed]="s.dashed" [style.--c]="s.color"></span>{{ s.name }}
+    </li>
+  }
+</ul>
+
+<svg [attr.viewBox]="'0 0 ' + W + ' ' + H" role="img" aria-label="Line chart comparing fund receipts with expenditure by month">
+  <defs>
+    @for (l of lines(); track l.name; let i = $index) {
+      <linearGradient [attr.id]="'area' + i" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" [attr.stop-color]="l.color" stop-opacity=".28" />
+        <stop offset="1" [attr.stop-color]="l.color" stop-opacity="0" />
+      </linearGradient>
+    }
+  </defs>
+
+  @for (t of ticks(); track t.y) {
+    <line [attr.x1]="left" [attr.x2]="right" [attr.y1]="t.y" [attr.y2]="t.y" stroke="#e8edf2" />
+    <text [attr.x]="left - 8" [attr.y]="t.y + 3" text-anchor="end" class="tick">{{ t.label }}</text>
+  }
+  @for (x of xLabels(); track x.l) {
+    <text [attr.x]="x.x" [attr.y]="H - 8" text-anchor="middle" class="tick">{{ x.l }}</text>
+  }
+
+  @for (l of lines(); track l.name; let i = $index) {
+    @if (l.area) { <path [attr.d]="l.areaPath" [attr.fill]="'url(#area' + i + ')'" /> }
+    <path [attr.d]="l.d" fill="none" [attr.stroke]="l.color" stroke-width="2.4" stroke-linejoin="round"
+          [attr.stroke-dasharray]="l.dashed ? '4 4' : null" />
+    @for (p of l.pts; track $index) {
+      <circle [attr.cx]="p.x" [attr.cy]="p.y" r="3.6"
+              [attr.fill]="$first ? '#fff' : l.color" [attr.stroke]="l.color" stroke-width="2" />
+    }
+  }
+</svg>

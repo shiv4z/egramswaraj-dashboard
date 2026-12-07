@@ -1,0 +1,22 @@
+<div class="layout">
+  <div class="stats">
+    @for (s of data().stats; track s.label) {
+      <article class="stat" [class]="'stat tone-' + s.tone">
+        <header>
+          <span class="stat__icon"><app-icon [name]="s.icon" [size]="18" /></span>
+          <span class="stat__tag">{{ s.tag }}</span>
+        </header>
+        <h3>{{ s.label }}</h3>
+        <p class="stat__value">{{ s.value }} <small>{{ s.unit }}</small></p>
+      </article>
+    }
+  </div>
+
+  <article class="chart">
+    <header>
+      <h3>FUND RECEIPT VS EXPENDITURE TREND (IN ₹ LAKHS)</h3>
+      <a href="#" (click)="$event.preventDefault()">{{ data().source }}</a>
+    </header>
+    <app-trend-chart [labels]="data().months" [series]="data().series" [yMax]="16" [yStep]="2" />
+  </article>
+</div>

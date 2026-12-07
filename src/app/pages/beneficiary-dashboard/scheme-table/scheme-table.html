@@ -1,0 +1,29 @@
+<div class="head">
+  <h3>Scheme-wise beneficiaries</h3>
+  <span>{{ rows().length }} of {{ total() }} schemes</span>
+</div>
+
+<label class="search">
+  <span class="sr-only">Search schemes</span>
+  <app-icon name="search" [size]="14" />
+  <input type="search" placeholder="Search schemes (e.g. PMAY, NREGS)..." [value]="query()" (input)="onInput($event)" />
+</label>
+
+<div class="table" role="region" aria-label="Scheme-wise beneficiaries" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Scheme name</th><th scope="col">Beneficiaries</th></tr></thead>
+    <tbody>
+      @for (r of rows(); track r.name) {
+        <tr>
+          <td>
+            <span class="name">{{ r.name }}</span>
+            <span class="bar"><i [style.width.%]="r.barPct" [style.background]="r.color"></i></span>
+          </td>
+          <td class="num">{{ r.beneficiaries | indianNumber }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="2" class="empty">No schemes match “{{ query() }}”.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

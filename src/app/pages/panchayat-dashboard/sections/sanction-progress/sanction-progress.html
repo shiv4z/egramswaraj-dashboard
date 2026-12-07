@@ -1,0 +1,97 @@
+<div class="layout">
+  <!-- Sanction details -->
+  <article class="card card--sanction">
+    <h3 class="c-ink"><app-icon name="shield" [size]="16" /> Sanction Details</h3>
+    <div class="sanction">
+      <div class="tile tile--tech">
+        <app-icon name="archive" [size]="14" />
+        <span class="tile__label">Technical Sanction</span>
+        <strong>{{ data().technical.value }}</strong>
+        <small>{{ data().technical.share }}</small>
+      </div>
+      <div class="tile tile--admin">
+        <app-icon name="users" [size]="14" />
+        <span class="tile__label">Administrative Sanction</span>
+        <strong>{{ data().administrative.value }}</strong>
+        <small>{{ data().administrative.share }}</small>
+      </div>
+    </div>
+  </article>
+
+  <!-- Physical progress -->
+  <article class="card card--progress">
+    <header>
+      <h3>Physical Progress Details</h3>
+      <div class="toggles">
+        <div class="seg" role="tablist" aria-label="Scope">
+          @for (s of scopes; track s.id) {
+            <button type="button" role="tab" [class.on]="scope() === s.id" [attr.aria-selected]="scope() === s.id" (click)="scope.set(s.id)">{{ s.label }}</button>
+          }
+        </div>
+        <div class="seg seg--light" role="tablist" aria-label="View">
+          @for (v of views; track v.id) {
+            <button type="button" role="tab" [class.on]="view() === v.id" [attr.aria-selected]="view() === v.id" (click)="view.set(v.id)">
+              <app-icon [name]="v.icon" [size]="13" /> {{ v.label }}
+            </button>
+          }
+        </div>
+      </div>
+    </header>
+
+    @switch (view()) {
+      @case ('graph') {
+        <div class="graph">
+          @for (r of rows(); track r.label) {
+            <div class="graph__row">
+              <span class="graph__label"><i [style.background]="r.color"></i>{{ r.label }}</span>
+              <span class="graph__track"><span class="graph__fill" [style.width.%]="(r.value / axisMax()) * 100" [style.background]="r.color"><em>{{ r.value }}</em></span></span>
+              <b>{{ r.value }}</b>
+            </div>
+          }
+          <div class="graph__axis">@for (a of axis(); track a) { <span>{{ a }}</span> }</div>
+        </div>
+      }
+      @case ('table') {
+        <table class="table">
+          <thead><tr><th scope="col">Category</th><th scope="col">Count</th></tr></thead>
+          <tbody>
+            @for (r of rows(); track r.label) {
+              <tr><td><i [style.background]="r.color"></i>{{ r.label }}</td><td>{{ r.value }}</td></tr>
+            }
+          </tbody>
+        </table>
+      }
+      @case ('cards') {
+        <div class="cards">
+          @for (r of rows(); track r.label) {
+            <div class="mini" [style.border-color]="r.color"><span>{{ r.label }}</span><b [style.color]="r.color">{{ r.value }}</b></div>
+          }
+        </div>
+      }
+    }
+  </article>
+
+  <!-- Panchayat infrastructure -->
+  <article class="card card--infra">
+    <h3 class="c-blue"><app-icon name="building" [size]="16" /> Panchayat Infrastructure</h3>
+    <div class="infra">
+      <section class="box">
+        <h4><app-icon name="file" [size]="14" /> Approved Assets</h4>
+        <p class="n">{{ data().infrastructure.approvedAssets }}</p>
+        <div class="duo">
+          <div class="chip chip--blue"><span>Initiated</span><b>{{ data().infrastructure.initiated }}</b></div>
+          <div class="chip chip--green"><span>Completed</span><b>{{ data().infrastructure.completed }}</b></div>
+        </div>
+      </section>
+      <section class="box">
+        <h4><app-icon name="file" [size]="14" /> Asset Category</h4>
+        <p class="n">{{ data().infrastructure.assetCategory }}</p>
+        <div class="trio">
+          <div class="chip chip--green"><span>New / Fresh</span><b>{{ data().infrastructure.fresh }}</b></div>
+          <div class="chip chip--red"><span>Maintenance</span><b>{{ data().infrastructure.maintenance }}</b></div>
+          <div class="chip chip--purple"><span>Upgradation</span><b>{{ data().infrastructure.upgradation }}</b></div>
+        </div>
+      </section>
+    </div>
+  </article>
+</div>

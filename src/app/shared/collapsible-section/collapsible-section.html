@@ -1,0 +1,15 @@
+<section class="section glass-panel" [class.section--open]="expanded()">
+  <h2 class="section__heading">
+    <button type="button" class="section__toggle" [attr.aria-expanded]="expanded()" [attr.aria-controls]="uid" (click)="toggle()">
+      <span class="section__title">
+        <app-icon [name]="icon()" [size]="20" />
+        <span>{{ title() }}</span>
+        <ng-content select="[badges]" />
+      </span>
+      <app-icon [name]="expanded() ? 'chevron-up' : 'chevron-down'" [size]="20" />
+    </button>
+  </h2>
+  @if (expanded()) {
+    <div class="section__body" [id]="uid"><ng-content /></div>
+  }
+</section>

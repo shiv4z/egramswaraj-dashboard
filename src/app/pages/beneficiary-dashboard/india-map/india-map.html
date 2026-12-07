@@ -1,0 +1,18 @@
+<div class="map" role="group" aria-label="State-wise asset distribution map"
+     [style.--cols]="cols()" [style.--rows]="rows()">
+  @for (t of view(); track t.code) {
+    <button type="button" class="tile" [class.tile--on]="selected() === t.code" [class.tile--dark]="!t.light"
+            [style.grid-column]="t.col + 1" [style.grid-row]="t.row + 1" [style.background]="t.color"
+            [attr.aria-pressed]="selected() === t.code"
+            [attr.aria-label]="t.name + ': ' + (t.assets | indianNumber) + ' assets'"
+            [title]="t.name + ' — ' + (t.assets | indianNumber) + ' assets'"
+            (click)="select.emit(t.code)">{{ t.code }}</button>
+  }
+</div>
+
+<div class="legend">
+  <ul>
+    @for (b of buckets(); track b.label) { <li><i [style.background]="b.color"></i>{{ b.label }}</li> }
+  </ul>
+  <p>Click a State / UT to view its details in the summary panel.</p>
+</div>
